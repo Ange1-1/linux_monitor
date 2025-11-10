@@ -1,0 +1,31 @@
+syntax = "proto3";
+package monitor.proto;
+
+// 内存指标（单位统一为 MiB，百分比为 0~100）
+message MemInfo {
+  float total_mib = 1;
+  float free_mib = 2;
+  float avail_mib = 3;
+  float buffers_mib = 4;
+  float cached_mib = 5;
+  float swap_cached_mib = 6;
+  float active_mib = 7;
+  float inactive_mib = 8;
+  float active_anon_mib = 9;
+  float inactive_anon_mib = 10;
+  float active_file_mib = 11;
+  float inactive_file_mib = 12;
+  float dirty_mib = 13;
+  float writeback_mib = 14;
+  float anon_pages_mib = 15;
+  float mapped_mib = 16;
+  float kreclaimable_mib = 17;
+  float sreclaimable_mib = 18;
+  float sunreclaim_mib = 19;
+  float used_percent = 31; // 内存使用率（%）
+
+  float swap_used_mib = 20;
+  float swap_total_mib = 21;
+  float commit_mib = 22;
+  float commit_limit_mib = 23;
+}

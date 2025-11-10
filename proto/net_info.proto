@@ -1,0 +1,18 @@
+syntax = "proto3";
+package monitor.proto;
+
+// 网络接口指标（速率单位为每秒）
+// *_bytes_per_sec: 字节/秒 (B/s)
+// *_packets_per_sec: 包/秒
+// *_per_sec: 事件次数/秒（错误、丢包）
+message NetInfo {
+    string name = 1;                 // 接口名，如 eth0
+    float rcv_bytes_per_sec = 2;     // 接收字节速率
+    float snd_bytes_per_sec = 3;     // 发送字节速率
+    float rcv_packets_per_sec = 4;   // 接收包速率
+    float snd_packets_per_sec = 5;   // 发送包速率
+    float err_in_per_sec = 6;        // 入方向错误
+    float err_out_per_sec = 7;       // 出方向错误
+    float drop_in_per_sec = 8;       // 入方向丢包
+    float drop_out_per_sec = 9;      // 出方向丢包
+}

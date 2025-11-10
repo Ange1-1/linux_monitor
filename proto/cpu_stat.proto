@@ -1,0 +1,19 @@
+syntax = "proto3";
+package monitor.proto;
+
+// 每个 CPU（或合计）的利用率百分比，范围 0~100
+message CpuStat{
+  string cpu_name = 1;          // 如 "cpu", "cpu0", "cpu1" 等
+  float cpu_percent = 2;        // 总体占用百分比
+  float usr_percent = 3;        // 用户态
+  float system_percent = 4;     // 内核态
+  float nice_percent = 5;       // nice 进程
+  float idle_percent = 6;       // 空闲
+  float io_wait_percent = 7;    // I/O 等待
+  float irq_percent = 8;        // 硬中断
+  float soft_irq_percent = 9;   // 软中断
+
+  float steal_percent = 10;     // 被虚拟机偷占（虚拟化环境）
+  float guest_percent = 11;     // 客户 OS（guest）
+  float guest_nice_percent = 12;// 客户 OS nice
+}

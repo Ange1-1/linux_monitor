@@ -1,0 +1,13 @@
+syntax = "proto3";
+package monitor.proto;
+
+// CPU 负载平均值
+// 单位：无量纲（平均运行队列长度），越大表示系统越繁忙。
+message CpuLoad {
+  // 1 分钟平均负载
+  float load_avg_1 = 1;
+  // 5 分钟平均负载
+  float load_avg_3 = 2;
+  // 15 分钟平均负载
+  float load_avg_15 = 3;
+}

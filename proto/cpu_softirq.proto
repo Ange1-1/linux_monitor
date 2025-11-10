@@ -1,0 +1,17 @@
+syntax = "proto3";
+package monitor.proto;
+
+// 每个 CPU 的 softirq 统计（单位：每秒次数，或采样区间内的平均速率）
+message SoftIrq {
+  string cpu = 1;        // CPU 标识，如 "cpu0"
+  float hi = 2;          // 高优先级中断处理（HI）
+  float timer = 3;       // 定时器（TIMER）
+  float net_tx = 4;      // 网络发送（NET_TX）
+  float net_rx = 5;      // 网络接收（NET_RX）
+  float block = 6;       // 块设备（BLOCK）
+  float irq_poll = 7;    // IRQ 轮询（IRQ_POLL）
+  float tasklet = 8;     // tasklet
+  float sched = 9;       // 调度（SCHED）
+  float hrtimer = 10;    // 高精度定时器（HRTIMER）
+  float rcu = 11;        // RCU
+}

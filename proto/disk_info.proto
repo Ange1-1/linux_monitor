@@ -1,0 +1,29 @@
+syntax = "proto3";
+package monitor.proto;
+
+// 磁盘（块设备）指标，基础累计值 + 按采样区间计算的速率
+message DiskInfo {
+  string name = 1;                 // 设备名，如 sda, nvme0n1
+  uint64 reads = 2;                // 累计读请求数
+  uint64 writes = 3;               // 累计写请求数
+  uint64 sectors_read = 4;         // 累计读扇区数
+  uint64 sectors_written = 5;      // 累计写扇区数
+  uint64 read_time_ms = 6;         // 累计读耗时（ms）
+  uint64 write_time_ms = 7;        // 累计写耗时（ms）
+  uint64 io_in_progress = 8;       // 正在进行的 I/O 数
+  uint64 io_time_ms = 9;           // 设备繁忙时间（ms）
+  uint64 weighted_io_time_ms = 10; // 加权 I/O 时间（ms）
+
+  // 速度/变化率字段（按采样窗口计算）
+  // Bytes per second
+  double read_bytes_per_sec = 20;  // 读吞吐（B/s）
+  double write_bytes_per_sec = 21; // 写吞吐（B/s）
+  // KiB per second (bytes/1024) 便捷字段
+  double read_kib_per_sec = 27;
+  double write_kib_per_sec = 28;
+  double read_iops = 22;           // 读 IOPS
+  double write_iops = 23;          // 写 IOPS
+  double avg_read_latency_ms = 24; // 平均读时延（ms）
+  double avg_write_latency_ms = 25;// 平均写时延（ms）
+  double util_percent = 26;        // 利用率百分比（0~100）
+}

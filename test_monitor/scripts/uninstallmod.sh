@@ -1,0 +1,4 @@
+sudo rmmod cpu_load_monitor_kmod
+sudo rmmod cpu_softirq_monitor_kmod
+sudo rmmod cpu_stat_monitor_kmod
+
